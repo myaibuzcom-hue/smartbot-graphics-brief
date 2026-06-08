@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphics Design Brief — SmartBot Builds</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080c08;--green:#00c853;--green-light:rgba(0,200,83,0.1);--green-border:rgba(0,200,83,0.25);--white:#f5faf5;--grey:#141a14;--grey-mid:#1e271e;--grey-light:#2a352a;--text:#e8f5e8;--text-dim:#7a9e7a;--orange:#ff9100;--red:#ff3d57;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;min-height:100vh;}
+header{background:rgba(8,12,8,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--green-border);padding:18px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{font-family:'Clash Display',sans-serif;font-size:18px;font-weight:700;color:var(--white);display:flex;align-items:center;gap:8px;}
+.logo span{color:var(--green);}
+.logo-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.header-tag{font-size:12px;color:var(--text-dim);background:var(--grey-mid);border:1px solid var(--grey-light);padding:6px 14px;border-radius:100px;}
+.hero{padding:60px 40px 40px;text-align:center;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);border:1px solid var(--green-border);color:var(--green);font-size:11px;font-weight:700;padding:6px 16px;border-radius:100px;margin-bottom:20px;letter-spacing:1px;text-transform:uppercase;}
+.hero h1{font-family:'Clash Display',sans-serif;font-size:clamp(26px,5vw,48px);font-weight:700;line-height:1.1;margin-bottom:14px;letter-spacing:-1px;}
+.hero h1 span{color:var(--green);}
+.hero p{font-size:15px;color:var(--text-dim);max-width:520px;margin:0 auto;line-height:1.7;}
+.progress-wrap{max-width:680px;margin:32px auto 0;}
+.progress-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);margin-bottom:8px;}
+.progress-bar{height:4px;background:var(--grey-light);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green),#00e676);border-radius:2px;width:0%;transition:width 0.5s ease;}
+.form-wrap{max-width:720px;margin:0 auto;padding:0 40px 100px;position:relative;z-index:1;}
+.step-dots{display:flex;justify-content:center;gap:8px;margin:32px 0 28px;}
+.step-dot{width:8px;height:8px;border-radius:100px;background:var(--grey-light);transition:all 0.3s;}
+.step-dot.active{width:24px;background:var(--green);}
+.step-dot.done{background:rgba(0,200,83,0.35);}
+.form-section{display:none;animation:fadeUp 0.35s ease;}
+.form-section.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.section-card{background:var(--grey);border:1px solid rgba(255,255,255,0.05);border-radius:20px;padding:32px;margin-bottom:16px;}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.05);flex-wrap:wrap;}
+.section-icon{width:44px;height:44px;background:var(--green-light);border:1px solid var(--green-border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.section-head h2{font-family:'Clash Display',sans-serif;font-size:19px;font-weight:700;margin-bottom:2px;}
+.section-head p{font-size:13px;color:var(--text-dim);}
+.step-badge{margin-left:auto;font-size:11px;color:var(--text-dim);background:var(--grey-mid);border:1px solid var(--grey-light);padding:4px 10px;border-radius:100px;white-space:nowrap;}
+.fields{display:flex;flex-direction:column;gap:18px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field label{font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px;}
+.req{color:var(--green);font-size:15px;line-height:1;}
+.field input,.field textarea,.field select{background:var(--grey-mid);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:13px 15px;color:var(--text);font-family:'Cabinet Grotesk',sans-serif;font-size:14px;outline:none;width:100%;transition:all 0.2s;}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-dim);opacity:0.55;}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);background:rgba(0,200,83,0.04);box-shadow:0 0 0 3px rgba(0,200,83,0.07);}
+.field select option{background:var(--grey-mid);}
+.field textarea{min-height:100px;resize:vertical;line-height:1.6;}
+.hint{font-size:12px;color:var(--text-dim);margin-top:-3px;}
+.field-error{color:var(--red);font-size:12px;margin-top:4px;}
+.check-group{display:flex;flex-direction:column;gap:8px;}
+.check-item{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--grey-mid);border:1px solid rgba(255,255,255,0.05);border-radius:10px;cursor:pointer;transition:all 0.2s;user-select:none;}
+.check-item:hover{border-color:var(--green-border);background:var(--green-light);}
+.check-item input{width:16px!important;height:16px!important;accent-color:var(--green);flex-shrink:0;padding:0!important;}
+.check-item span{font-size:13px;}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.design-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.design-opt{background:var(--grey-mid);border:2px solid rgba(255,255,255,0.05);border-radius:12px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;user-select:none;}
+.design-opt:hover{border-color:var(--green-border);}
+.design-opt.selected{border-color:var(--green);background:var(--green-light);}
+.design-opt input{display:none;}
+.design-emoji{font-size:26px;margin-bottom:8px;}
+.design-name{font-size:12px;font-weight:700;margin-bottom:3px;}
+.design-desc{font-size:10px;color:var(--text-dim);}
+.pkg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.pkg-card{background:var(--grey-mid);border:2px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 16px;cursor:pointer;transition:all 0.25s;position:relative;user-select:none;}
+.pkg-card:hover{border-color:var(--green-border);}
+.pkg-card.selected{border-color:var(--green);background:rgba(0,200,83,0.07);}
+.pkg-card input{display:none;}
+.pkg-check{position:absolute;top:12px;right:12px;width:20px;height:20px;border:2px solid rgba(255,255,255,0.15);border-radius:50%;transition:all 0.2s;display:flex;align-items:center;justify-content:center;font-size:11px;}
+.pkg-card.selected .pkg-check{background:var(--green);border-color:var(--green);color:#000;font-weight:900;}
+.pkg-emoji{font-size:26px;margin-bottom:8px;}
+.pkg-name{font-family:'Clash Display',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px;}
+.pkg-price{font-family:'Clash Display',sans-serif;font-size:20px;font-weight:700;color:var(--green);margin-bottom:6px;}
+.pkg-features{list-style:none;display:flex;flex-direction:column;gap:4px;}
+.pkg-features li{font-size:11px;color:var(--text-dim);padding-left:13px;position:relative;}
+.pkg-features li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700;}
+.info-note{background:rgba(0,200,83,0.06);border:1px solid rgba(0,200,83,0.2);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--green);margin-bottom:18px;line-height:1.7;}
+.form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:12px;}
+.btn-back{background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--text-dim);padding:13px 22px;border-radius:100px;font-family:'Cabinet Grotesk',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-back:hover{border-color:rgba(255,255,255,0.25);color:var(--text);}
+.btn-next{background:var(--green);border:none;color:#000;padding:13px 30px;border-radius:100px;font-family:'Cabinet Grotesk',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px;margin-left:auto;}
+.btn-next:hover{background:#00e676;transform:translateY(-2px);}
+.btn-submit{background:var(--green);border:none;color:#000;padding:15px 34px;border-radius:100px;font-family:'Cabinet Grotesk',sans-serif;font-size:15px;font-weight:800;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:10px;margin-left:auto;}
+.btn-submit:hover{background:#00e676;transform:translateY(-2px);}
+.success{display:none;text-align:center;padding:80px 30px;max-width:520px;margin:0 auto;}
+.success.active{display:block;}
+.success-icon{font-size:65px;margin-bottom:22px;}
+.success h2{font-family:'Clash Display',sans-serif;font-size:30px;font-weight:700;margin-bottom:14px;letter-spacing:-0.5px;}
+.success p{font-size:15px;color:var(--text-dim);line-height:1.7;margin-bottom:28px;}
+.success-btn{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;padding:15px 30px;border-radius:100px;font-size:15px;font-weight:800;text-decoration:none;}
+@media(max-width:600px){header{padding:14px 18px;}.hero{padding:40px 18px 30px;}.form-wrap{padding:0 18px 80px;}.section-card{padding:22px 18px;}.pkg-grid{grid-template-columns:1fr;}.field-row{grid-template-columns:1fr;}.check-grid{grid-template-columns:1fr;}.design-grid{grid-template-columns:1fr 1fr;}.step-badge{display:none;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="logo-dot"></div>Smart<span>Bot</span> Builds</div>
+  <div class="header-tag">Graphics Design Brief</div>
+</header>
+<div class="hero">
+  <div class="hero-tag"><div class="logo-dot"></div>Graphics & Visual Design</div>
+  <h1>Let's Create Your<br><span>Perfect Design</span></h1>
+  <p>Fill in the details below so we can create a professional graphic design perfectly tailored to your brand. Takes about 5 minutes.</p>
+  <div class="progress-wrap">
+    <div class="progress-labels"><span id="prog-text">Step 1 of 4</span><span id="prog-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+</div>
+<div class="step-dots" id="dots">
+  <div class="step-dot active"></div><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+</div>
+<div class="form-wrap">
+
+  <!-- STEP 0: PACKAGE & DESIGN TYPE -->
+  <div class="form-section active" id="sec-0">
+    <div class="section-card">
+      <div class="section-head"><div class="section-icon">🎨</div><div><h2>What Do You Need Designed?</h2><p>Select the type of graphic design you need</p></div><div class="step-badge">Step 1 of 4</div></div>
+      <div class="info-note">💡 All designs are delivered as high-resolution files ready for print and digital use. Includes unlimited revisions within the free edit window.</div>
+      <div class="fields">
+        <div class="field">
+          <label>Design Type <span class="req">*</span></label>
+          <div class="check-group" id="designTypeGroup">
+            <label class="check-item"><input type="radio" name="designType" value="Banner (Roll-up/Pull-up)"> <span>🪧 Banner (Roll-up / Pull-up / Flex)</span></label>
+            <label class="check-item"><input type="radio" name="designType" value="Flyer (A4/A5)"> <span>📄 Flyer (A4 / A5 / Half Page)</span></label>
+            <label class="check-item"><input type="radio" name="designType" value="Poster (A3/A2)"> <span>🗒️ Poster (A3 / A2 / Large Format)</span></label>
+            <label class="check-item"><input type="radio" name="designType" value="Logo Design"> <span>✨ Logo Design</span></label>
+            <label class="check-item"><input type="radio" name="designType" value="Business Card"> <span>💳 Business Card</span></label>
+            <label class="check-item"><input type="radio" name="designType" value="Social Media Post/Ad"> <span>📱 Social Media Post / Ad</span></label>
+            <label class="check-item"><input type="radio" name="designType" value="ID Card / Staff Card"> <span>🪪 ID Card / Staff Card</span></label>
+            <label class="check-item"><input type="radio" name="designType" value="Certificate / Award"> <span>🏆 Certificate / Award</span></label>
+            <label class="check-item"><input type="radio" name="designType" value="Other"> <span>🎯 Other — I'll describe below</span></label>
+          </div>
+        </div>
+        <div class="field" id="otherDesignField" style="display:none;">
+          <label>Describe what you need</label>
+          <textarea id="otherDesign" placeholder="e.g. A branded menu card for my restaurant, a vehicle wrap design, a branded T-shirt design..."></textarea>
+        </div>
+        <div class="field">
+          <label>Size / Dimensions <span class="req">*</span></label>
+          <select id="designSize">
+            <option value="">Select size...</option>
+            <optgroup label="Banners">
+              <option>2ft x 4ft (Standard pull-up banner)</option>
+              <option>4ft x 6ft (Large roll-up banner)</option>
+              <option>6ft x 3ft (Landscape banner)</option>
+              <option>Custom banner size — I'll specify below</option>
+            </optgroup>
+            <optgroup label="Flyers & Posters">
+              <option>A4 (210mm x 297mm)</option>
+              <option>A5 (148mm x 210mm)</option>
+              <option>A3 (297mm x 420mm)</option>
+              <option>A2 (420mm x 594mm)</option>
+              <option>Half page / DL size</option>
+            </optgroup>
+            <optgroup label="Digital">
+              <option>Facebook/Instagram Post (1080x1080px)</option>
+              <option>Facebook/Instagram Story (1080x1920px)</option>
+              <option>Facebook Cover (820x312px)</option>
+              <option>LinkedIn Banner (1584x396px)</option>
+              <option>Twitter/X Header (1500x500px)</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option>Business Card (85mm x 55mm)</option>
+              <option>ID Card (85mm x 54mm)</option>
+              <option>Logo only — no fixed size</option>
+              <option>Custom — I'll specify below</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field" id="customSizeField" style="display:none;">
+          <label>Custom size / dimensions</label>
+          <input type="text" id="customSize" placeholder="e.g. 5ft x 8ft, or 1200x628px">
+        </div>
+        <div class="pkg-grid">
+          <div class="pkg-card" id="pkg-single" onclick="selectPkg('single',this)">
+            <input type="radio" name="package" value="single"><div class="pkg-check"></div>
+            <div class="pkg-emoji">🥉</div><div class="pkg-name">Single Design</div>
+            <div class="pkg-price">₦8,000</div>
+            <ul class="pkg-features"><li>1 design file</li><li>2 initial concepts</li><li>3 revision rounds</li><li>High-res print file</li><li>Digital file included</li><li>Delivered in 2 days</li></ul>
+          </div>
+          <div class="pkg-card" id="pkg-bundle" onclick="selectPkg('bundle',this)">
+            <input type="radio" name="package" value="bundle"><div class="pkg-check"></div>
+            <div class="pkg-emoji">🥇</div><div class="pkg-name">Design Bundle</div>
+            <div class="pkg-price">₦20,000</div>
+            <ul class="pkg-features"><li>Up to 5 design files</li><li>3 initial concepts each</li><li>Unlimited revisions</li><li>All file formats</li><li>Brand style guide</li><li>Delivered in 5 days</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-nav"><button class="btn-next" onclick="nextSec(0)">Continue →</button></div>
+  </div>
+
+  <!-- STEP 1: CLIENT & BUSINESS INFO -->
+  <div class="form-section" id="sec-1">
+    <div class="section-card">
+      <div class="section-head"><div class="section-icon">👤</div><div><h2>About You & Your Business</h2><p>Your contact and business details</p></div><div class="step-badge">Step 2 of 4</div></div>
+      <div class="fields">
+        <div class="field-row">
+          <div class="field"><label>Full Name <span class="req">*</span></label><input type="text" id="fullName" placeholder="e.g. Chioma Okafor"></div>
+          <div class="field"><label>Business Name <span class="req">*</span></label><input type="text" id="bizName" placeholder="e.g. Luxe Boutique"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>WhatsApp Number <span class="req">*</span></label><input type="tel" id="whatsapp" placeholder="e.g. 08012345678"></div>
+          <div class="field"><label>Email Address</label><input type="email" id="email" placeholder="e.g. chioma@gmail.com"></div>
+        </div>
+        <div class="field"><label>Business Type / Industry <span class="req">*</span></label>
+          <select id="bizType">
+            <option value="">Select...</option>
+            <option>Fashion / Boutique / Clothing</option>
+            <option>Food / Restaurant / Catering</option>
+            <option>Real Estate / Property</option>
+            <option>Beauty / Salon / Spa</option>
+            <option>Education / Training</option>
+            <option>Healthcare / Pharmacy</option>
+            <option>Church / Religious Organisation</option>
+            <option>Events / Entertainment</option>
+            <option>Technology / IT</option>
+            <option>Logistics / Delivery</option>
+            <option>Finance / Investment</option>
+            <option>Construction / Real Estate</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>What is this design for? <span class="req">*</span></label><textarea id="designPurpose" placeholder="Explain what this design will be used for and what you want it to achieve.&#10;e.g. A roll-up banner for my fashion boutique to display at trade shows and exhibitions. I want it to attract customers and showcase my brand professionally."></textarea></div>
+        <div class="field"><label>Do you have a logo?</label>
+          <div class="check-group">
+            <label class="check-item"><input type="radio" name="hasLogo" value="yes-send"> <span>Yes — I will send it on WhatsApp</span></label>
+            <label class="check-item"><input type="radio" name="hasLogo" value="yes-include"> <span>Yes — please include it in the design</span></label>
+            <label class="check-item"><input type="radio" name="hasLogo" value="no-design"> <span>No — I need a logo designed too</span></label>
+            <label class="check-item"><input type="radio" name="hasLogo" value="no-text"> <span>No — just use my business name as text</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-nav"><button class="btn-back" onclick="prevSec(1)">← Back</button><button class="btn-next" onclick="nextSec(1)">Continue →</button></div>
+  </div>
+
+  <!-- STEP 2: DESIGN DETAILS -->
+  <div class="form-section" id="sec-2">
+    <div class="section-card">
+      <div class="section-head"><div class="section-icon">✏️</div><div><h2>Design Details & Content</h2><p>Tell us exactly what should be on the design</p></div><div class="step-badge">Step 3 of 4</div></div>
+      <div class="fields">
+        <div class="field"><label>Main headline / title text <span class="req">*</span></label><input type="text" id="headline" placeholder="e.g. LUXE BOUTIQUE — Fashion for the Bold, or GRAND OPENING, or 50% OFF SALE"></div>
+        <div class="field"><label>All text that must appear on the design <span class="req">*</span></label><textarea id="allText" style="min-height:130px;" placeholder="Write EVERY piece of text that should be on the design. Be exact.&#10;e.g.&#10;Business name: Luxe Boutique&#10;Tagline: Fashion for the Bold&#10;Services: Women's clothing, Shoes, Accessories&#10;Phone: 08012345678&#10;Instagram: @luxeboutique&#10;Website: luxeboutique.com.ng&#10;Address: 15 Lekki Phase 1, Lagos&#10;Opening hours: Mon-Sat 9am-8pm"></textarea><p class="hint">The more exact you are, the less back and forth we need</p></div>
+        <div class="field"><label>Preferred colour scheme <span class="req">*</span></label><input type="text" id="colors" placeholder="e.g. Black and gold, Pink and white, Dark green and cream, Or describe your brand colours..."></div>
+        <div class="field"><label>Design style / mood <span class="req">*</span></label>
+          <div class="design-grid">
+            <div class="design-opt" onclick="pickStyle(this,'modern-bold')"><input type="radio" name="style" value="modern-bold"><div class="design-emoji">⚡</div><div class="design-name">Modern & Bold</div><div class="design-desc">Strong, eye-catching</div></div>
+            <div class="design-opt" onclick="pickStyle(this,'elegant-luxury')"><input type="radio" name="style" value="elegant-luxury"><div class="design-emoji">💎</div><div class="design-name">Elegant & Luxury</div><div class="design-desc">Refined, premium</div></div>
+            <div class="design-opt" onclick="pickStyle(this,'clean-minimal')"><input type="radio" name="style" value="clean-minimal"><div class="design-emoji">☁️</div><div class="design-name">Clean & Minimal</div><div class="design-desc">Simple, professional</div></div>
+            <div class="design-opt" onclick="pickStyle(this,'vibrant-colourful')"><input type="radio" name="style" value="vibrant-colourful"><div class="design-emoji">🌈</div><div class="design-name">Vibrant & Colourful</div><div class="design-desc">Fun, energetic</div></div>
+            <div class="design-opt" onclick="pickStyle(this,'corporate-formal')"><input type="radio" name="style" value="corporate-formal"><div class="design-emoji">🏛️</div><div class="design-name">Corporate & Formal</div><div class="design-desc">Trustworthy, serious</div></div>
+            <div class="design-opt" onclick="pickStyle(this,'afrocentric')"><input type="radio" name="style" value="afrocentric"><div class="design-emoji">🌍</div><div class="design-name">Afrocentric</div><div class="design-desc">African, cultural</div></div>
+          </div>
+        </div>
+        <div class="field"><label>Designs or brands you admire — for reference</label><textarea id="inspiration" placeholder="Share links to designs or brands whose style you like.&#10;e.g. https://instagram.com/luxebrand&#10;Or describe: 'I like the way Zara does their promotional banners — very clean with big text'"></textarea></div>
+        <div class="field"><label>Do you want images / photos on the design?</label>
+          <div class="check-group">
+            <label class="check-item"><input type="radio" name="hasImages" value="yes-will-send" onchange="toggleImages(true)"> <span>Yes — I will send my own photos on WhatsApp</span></label>
+            <label class="check-item"><input type="radio" name="hasImages" value="use-stock" onchange="toggleImages(false)"> <span>Yes — use professional stock photos that match my business</span></label>
+            <label class="check-item"><input type="radio" name="hasImages" value="no-images" onchange="toggleImages(false)"> <span>No — text and graphics only</span></label>
+          </div>
+        </div>
+        <div class="field" id="imageDetailField" style="display:none;">
+          <label>Describe the photos you will send</label>
+          <textarea id="imageDetail" style="min-height:70px;" placeholder="e.g. I will send product photos of 5 dresses, one photo of our store front and my personal photo..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="form-nav"><button class="btn-back" onclick="prevSec(2)">← Back</button><button class="btn-next" onclick="nextSec(2)">Continue →</button></div>
+  </div>
+
+  <!-- STEP 3: FINAL DETAILS -->
+  <div class="form-section" id="sec-3">
+    <div class="section-card">
+      <div class="section-head"><div class="section-icon">🚀</div><div><h2>Final Details</h2><p>Last few things to get started</p></div><div class="step-badge">Step 4 of 4</div></div>
+      <div class="fields">
+        <div class="field"><label>Your selected package</label><input type="text" id="selectedPkgDisplay" readonly style="color:var(--green);font-weight:700;cursor:default;"></div>
+        <div class="field"><label>What file formats do you need? <span class="req">*</span></label>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="format" value="PDF (Print ready)"> <span>PDF — Print ready</span></label>
+            <label class="check-item"><input type="checkbox" name="format" value="PNG (Digital use)"> <span>PNG — Digital use</span></label>
+            <label class="check-item"><input type="checkbox" name="format" value="JPEG"> <span>JPEG</span></label>
+            <label class="check-item"><input type="checkbox" name="format" value="SVG (Editable vector)"> <span>SVG — Editable vector</span></label>
+            <label class="check-item"><input type="checkbox" name="format" value="Editable source file"> <span>Editable source file</span></label>
+            <label class="check-item"><input type="checkbox" name="format" value="All formats"> <span>All formats — give me everything</span></label>
+          </div>
+        </div>
+        <div class="field"><label>When do you need it? <span class="req">*</span></label>
+          <div class="check-group">
+            <label class="check-item"><input type="radio" name="timeline" value="urgent-24hrs"> <span>🔴 Urgent — within 24 hours</span></label>
+            <label class="check-item"><input type="radio" name="timeline" value="2-3-days"> <span>🟡 2–3 days</span></label>
+            <label class="check-item"><input type="radio" name="timeline" value="within-a-week"> <span>🟢 Within a week — no rush</span></label>
+          </div>
+        </div>
+        <div class="field"><label>Where will this design be used? <span class="req">*</span></label>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="usage" value="Print — physical banner/flyer/poster"> <span>Print — physical copy</span></label>
+            <label class="check-item"><input type="checkbox" name="usage" value="WhatsApp marketing"> <span>WhatsApp marketing</span></label>
+            <label class="check-item"><input type="checkbox" name="usage" value="Instagram"> <span>Instagram</span></label>
+            <label class="check-item"><input type="checkbox" name="usage" value="Facebook"> <span>Facebook</span></label>
+            <label class="check-item"><input type="checkbox" name="usage" value="Facebook/Instagram Ads"> <span>Facebook / Instagram Ads</span></label>
+            <label class="check-item"><input type="checkbox" name="usage" value="Website"> <span>Website</span></label>
+            <label class="check-item"><input type="checkbox" name="usage" value="Trade show / Exhibition"> <span>Trade show / Exhibition</span></label>
+            <label class="check-item"><input type="checkbox" name="usage" value="Office / Shop display"> <span>Office / Shop display</span></label>
+          </div>
+        </div>
+        <div class="field"><label>Anything else we should know?</label><textarea id="extra" placeholder="Any extra requirements, specific instructions, or things that are very important for this design..."></textarea></div>
+        <div class="field"><label>How did you hear about SmartBot Builds?</label>
+          <select id="referral"><option value="">Select...</option><option>Referral from a friend</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Flyer</option><option>Google search</option><option>Other</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="form-nav"><button class="btn-back" onclick="prevSec(3)">← Back</button><button class="btn-submit" onclick="submitForm()">Submit Brief 🚀</button></div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success" id="success">
+    <div class="success-icon">🎉</div>
+    <h2>Brief Received!</h2>
+    <p>Thank you! Segun will review your brief and reach out within 24 hours with your design concepts.</p>
+    <div style="background:rgba(0,200,83,0.08);border:1px solid rgba(0,200,83,0.25);border-radius:14px;padding:18px 20px;margin-bottom:24px;text-align:left;">
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">📸 Next Step — Send Your Assets</div>
+      <div style="font-size:13px;color:var(--text-dim);line-height:1.8;">
+        Send any of the following to WhatsApp <strong style="color:var(--green);">08154857377</strong>:<br><br>
+        → Your <strong style="color:var(--text);">logo file</strong> (PNG or SVG preferred)<br>
+        → Your <strong style="color:var(--text);">photos</strong> (if you have them)<br>
+        → Any <strong style="color:var(--text);">reference designs</strong> you like<br>
+        → Your <strong style="color:var(--text);">brand colours</strong> (hex codes if you have them)
+      </div>
+    </div>
+    <a href="https://wa.me/2348154857377?text=Hi Segun! I just submitted my graphics design brief." target="_blank" class="success-btn">💬 Send Assets on WhatsApp</a>
+    <p style="margin-top:18px;font-size:13px;color:var(--text-dim);">Or call/WhatsApp: <strong style="color:var(--green);">08154857377</strong></p>
+  </div>
+</div>
+
+<script>
+let currentStep = 0, selectedPackage = '';
+
+// ── Validation helpers ────────────────────────────────────
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.borderColor = '#ff3d57';
+  el.style.boxShadow = '0 0 0 3px rgba(255,61,87,0.12)';
+  let err = el.parentElement.querySelector('.field-error');
+  if (!err) { err = document.createElement('p'); err.className = 'field-error'; el.parentElement.appendChild(err); }
+  err.textContent = msg;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function clearError(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.borderColor = '';
+  el.style.boxShadow = '';
+  const err = el.parentElement.querySelector('.field-error');
+  if (err) err.remove();
+}
+function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function isValidNigerianPhone(p) { return /^(\+234|234|0)[789][01]\d{8}$/.test(p.replace(/\s/g, '')); }
+function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+function hasRubbish(str) { if (str.length < 2) return true; if (/^(.)\1+$/.test(str)) return true; if (/^[^a-zA-Z0-9₦]+$/.test(str)) return true; if (/^(abc|xyz|test|asdf|none|na|nil|no|yes|hi|hello)$/i.test(str)) return true; return false; }
+function hasMinWords(str, min) { return str.trim().split(/\s+/).filter(w => w.length > 1).length >= min; }
+document.addEventListener('input', e => { if (e.target.id) clearError(e.target.id); });
+
+// ── Design type toggle ─────────────────────────────────────
+document.querySelectorAll('input[name="designType"]').forEach(r => {
+  r.addEventListener('change', function() {
+    document.getElementById('otherDesignField').style.display = this.value === 'Other' ? 'block' : 'none';
+  });
+});
+
+// ── Size toggle ────────────────────────────────────────────
+document.getElementById('designSize').addEventListener('change', function() {
+  const show = this.value.includes('Custom');
+  document.getElementById('customSizeField').style.display = show ? 'block' : 'none';
+});
+
+// ── Image toggle ───────────────────────────────────────────
+function toggleImages(show) {
+  document.getElementById('imageDetailField').style.display = show ? 'block' : 'none';
+}
+
+// ── Package selection ─────────────────────────────────────
+function selectPkg(pkg, el) {
+  document.querySelectorAll('.pkg-card').forEach(c => { c.classList.remove('selected'); c.querySelector('.pkg-check').textContent = ''; });
+  el.classList.add('selected');
+  el.querySelector('.pkg-check').textContent = '✓';
+  selectedPackage = pkg;
+  const names = { single: 'Single Design — ₦8,000', bundle: 'Design Bundle — ₦20,000' };
+  document.getElementById('selectedPkgDisplay').value = names[pkg] || '';
+}
+
+// ── Style picker ──────────────────────────────────────────
+function pickStyle(el, val) {
+  document.querySelectorAll('.design-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+}
+
+// ── Progress ──────────────────────────────────────────────
+function updateProgress(s) {
+  const pct = Math.round((s / 4) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-text').textContent = 'Step ' + (s + 1) + ' of 4';
+  document.querySelectorAll('.step-dot').forEach((d, i) => {
+    d.className = 'step-dot' + (i === s ? ' active' : i < s ? ' done' : '');
+  });
+}
+
+// ── Navigation ────────────────────────────────────────────
+function nextSec(cur) {
+  if (cur === 0) {
+    let ok = true;
+    if (!document.querySelector('input[name="designType"]:checked')) { alert('Please select what you need designed.'); return; }
+    if (!document.getElementById('designSize').value) { showError('designSize', 'Please select the size of your design.'); ok = false; }
+    if (!selectedPackage) { alert('Please select a package to continue.'); return; }
+    if (!ok) return;
+  }
+
+  if (cur === 1) {
+    let ok = true;
+    const name = val('fullName');
+    if (!name || !hasMinWords(name, 2)) { showError('fullName', 'Please enter your real full name (first and last name).'); ok = false; }
+    const biz = val('bizName');
+    if (!biz || hasRubbish(biz)) { showError('bizName', 'Please enter your real business name.'); ok = false; }
+    const wa = val('whatsapp');
+    if (!wa || !isValidNigerianPhone(wa)) { showError('whatsapp', 'Please enter a valid Nigerian phone number e.g. 08012345678.'); ok = false; }
+    const email = val('email');
+    if (email && !isValidEmail(email)) { showError('email', 'Please enter a valid email address.'); ok = false; }
+    if (!document.getElementById('bizType').value) { showError('bizType', 'Please select your business type.'); ok = false; }
+    const purpose = val('designPurpose');
+    if (!purpose || !hasMinWords(purpose, 10)) { showError('designPurpose', 'Please explain what this design is for — at least 10 words.'); ok = false; }
+    if (!ok) return;
+  }
+
+  if (cur === 2) {
+    let ok = true;
+    const headline = val('headline');
+    if (!headline || hasRubbish(headline)) { showError('headline', 'Please enter the main headline or title for the design.'); ok = false; }
+    const allText = val('allText');
+    if (!allText || !hasMinWords(allText, 10)) { showError('allText', 'Please list all text that should appear on the design — at least 10 words.'); ok = false; }
+    const colors = val('colors');
+    if (!colors || hasRubbish(colors)) { showError('colors', 'Please enter your preferred colour scheme.'); ok = false; }
+    if (!document.querySelector('input[name="style"]:checked')) { alert('Please select a design style.'); return; }
+    if (!ok) return;
+  }
+
+  document.getElementById('sec-' + cur).classList.remove('active');
+  currentStep = cur + 1;
+  document.getElementById('sec-' + currentStep).classList.add('active');
+  updateProgress(currentStep);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prevSec(cur) {
+  document.getElementById('sec-' + cur).classList.remove('active');
+  currentStep = cur - 1;
+  document.getElementById('sec-' + currentStep).classList.add('active');
+  updateProgress(currentStep);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Submit ────────────────────────────────────────────────
+function submitForm() {
+  let ok = true;
+  const formats = [...document.querySelectorAll('input[name="format"]:checked')].map(f => f.value);
+  if (formats.length === 0) { alert('Please select at least one file format.'); ok = false; }
+  if (!document.querySelector('input[name="timeline"]:checked')) { alert('Please select when you need the design.'); ok = false; }
+  const usages = [...document.querySelectorAll('input[name="usage"]:checked')].map(u => u.value);
+  if (usages.length === 0) { alert('Please select where this design will be used.'); ok = false; }
+  if (!ok) return;
+
+  const designType = document.querySelector('input[name="designType"]:checked')?.value || 'Not selected';
+  const style = document.querySelector('input[name="style"]:checked')?.value || 'Not selected';
+  const timeline = document.querySelector('input[name="timeline"]:checked')?.value || 'Not specified';
+  const hasLogo = document.querySelector('input[name="hasLogo"]:checked')?.value || 'Not answered';
+  const hasImages = document.querySelector('input[name="hasImages"]:checked')?.value || 'Not answered';
+  const pkgNames = { single: 'Single Design — ₦8,000', bundle: 'Design Bundle — ₦20,000' };
+
+  const msg =
+`🎨 *NEW GRAPHICS DESIGN BRIEF*
+━━━━━━━━━━━━━━━━━━
+
+📦 *PACKAGE*
+${pkgNames[selectedPackage]}
+
+🎯 *DESIGN TYPE*
+Type: ${designType}
+Size: ${val('designSize') || val('customSize')}
+${val('otherDesign') ? 'Description: ' + val('otherDesign') : ''}
+
+👤 *CLIENT DETAILS*
+Name: ${val('fullName')}
+Business: ${val('bizName')}
+WhatsApp: ${val('whatsapp')}
+Email: ${val('email') || 'Not provided'}
+Business Type: ${document.getElementById('bizType').value}
+Design Purpose: ${val('designPurpose')}
+Has Logo: ${hasLogo}
+
+✏️ *DESIGN CONTENT*
+Main Headline: ${val('headline')}
+
+All Text for Design:
+${val('allText')}
+
+Colour Scheme: ${val('colors')}
+Design Style: ${style}
+Inspiration: ${val('inspiration') || 'None provided'}
+Images: ${hasImages}
+${val('imageDetail') ? 'Image Details: ' + val('imageDetail') : ''}
+
+🚀 *FINAL DETAILS*
+File Formats: ${formats.join(', ')}
+Timeline: ${timeline}
+Where Used: ${usages.join(', ')}
+Extra Notes: ${val('extra') || 'None'}
+Referral: ${document.getElementById('referral').value || 'Not specified'}
+
+Submitted: ${new Date().toLocaleString('en-NG')}`;
+
+  const waUrl = `https://wa.me/2348154857377?text=${encodeURIComponent(msg)}`;
+  document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('dots').style.display = 'none';
+  document.getElementById('success').classList.add('active');
+  document.getElementById('prog-fill').style.width = '100%';
+  document.getElementById('prog-pct').textContent = '100%';
+  document.getElementById('prog-text').textContent = 'Submitted ✓';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => window.open(waUrl, '_blank'), 1500);
+}
+
+updateProgress(0);
+</script>
+</body>
+</html>
